@@ -41,7 +41,6 @@
       "packages/data/*"
     ],
     "catalog": {
-      "@effect/opentelemetry": "4.1.0",
       "@effect/platform-node": "4.1.0",
       "@effect/platform-node-shared": "4.1.0",
       "@effect/sql-sqlite-bun": "4.1.0",
