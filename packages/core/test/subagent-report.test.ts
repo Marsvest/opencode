@@ -574,7 +574,7 @@ describe("SubagentReport outbox", () => {
         jobs,
         inbox,
         draining: Effect.succeed(new Set([grandchild])),
-        wake: (sessionID) => Effect.sync(() => void wakes.push(sessionID)),
+        poke: (sessionID) => Effect.sync(() => void wakes.push(sessionID)),
       })
       const job = yield* jobs.start({
         id: child,
@@ -607,7 +607,13 @@ describe("SubagentReport outbox", () => {
           output: "Outbox report",
           recovery: {
             outstanding: [
-              { kind: "subagent", sessionID: child, childSessionID: grandchild, agent: "explore", description: "Check logs" },
+              {
+                kind: "subagent",
+                sessionID: child,
+                childSessionID: grandchild,
+                agent: "explore",
+                description: "Check logs",
+              },
             ],
           },
         },
@@ -664,7 +670,7 @@ describe("SubagentReport outbox", () => {
         jobs,
         inbox,
         draining: Effect.succeed(new Set()),
-        wake: () => Effect.void,
+        poke: () => Effect.void,
       })
 
       for (const afterCommit of [false, true]) {
